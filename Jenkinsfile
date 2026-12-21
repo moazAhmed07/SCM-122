@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    label 'docker-local'
 
     options {
         timestamps()
