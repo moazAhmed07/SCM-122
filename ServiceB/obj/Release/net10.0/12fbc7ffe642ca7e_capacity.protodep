@@ -1,0 +1,2 @@
+obj\Release\net10.0\Protos/Capacity.cs \
+obj\Release\net10.0\Protos/CapacityGrpc.cs: Protos/capacity.proto

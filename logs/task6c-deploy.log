@@ -1,0 +1,43 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261221033358
+Username: DESKTOP-BSP4IFO\MOAZ
+RunAs User: DESKTOP-BSP4IFO\MOAZ
+Configuration Name: 
+Machine: DESKTOP-BSP4IFO (Microsoft Windows NT 10.0.22000.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy-local.ps1
+Process ID: 31860
+PSVersion: 5.1.22000.2538
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22000.2538
+BuildVersion: 10.0.22000.2538
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Running deployment for Git commit: c8e9cf24d1d1c4af275b8da083783619bd87a771
+Running Service B tests...
+kipped: 0, duration: 3.1s
+Build succeeded in 8.9s
+Building Service B image...
+
+Building Service A image...
+
+Checking that both images are available locally...
+
+
+
+
+
+
+
+
+
+
+Deployment completed successfully.
+Execution log: E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\logs\task6c-deploy.log
+**********************
+Windows PowerShell transcript end
+End time: 20261221033413
+**********************
