@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+option csharp_namespace = "Scm.Capacity.V1";
+package scm.capacity.v1;
+
+service CapacityService {
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityReply);
+  rpc Reserve (ReservationRequest) returns (CapacityReply);
+  rpc Adjust (AdjustmentRequest) returns (CapacityReply);
+  rpc Release (ReleaseRequest) returns (CapacityReply);
+}
+
+message AvailabilityRequest {
+  string resource_id = 1;
+}
+
+message AvailabilityReply {
+  string resource_id = 1;
+  int32 initial_capacity = 2;
+  int32 remaining_capacity = 3;
+}
+
+message ReservationRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message AdjustmentRequest {
+  string transaction_id = 1;
+  string old_resource_id = 2;
+  string new_resource_id = 3;
+  int32 old_seats = 4;
+  int32 new_seats = 5;
+}
+
+message ReleaseRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message CapacityReply {
+  string resource_id = 1;
+  int32 remaining_capacity = 2;
+}

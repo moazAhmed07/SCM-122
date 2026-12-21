@@ -1,0 +1,22 @@
+* ServiceA — Booking: each booking needs a unique booking ID, a resource ID (such as 4122-R1), and a seat 
+count. Add a status such as Active or Cancelled so the system can track cancellations later.
+
+* ServiceB — Ticket capacity: each resource needs its resource ID, its starting capacity, and its current remaining capacity.
+
+* Reset restores the three resources to 4142, 4147, and 4152 seats, and removes all bookings.
+
+STARTING ServiceA (Terminal): dotnet run --project .\ServiceA\ServiceA.csproj --launch-profile https
+
+STARTING ServiceB (Terminal): dotnet run --project .\ServiceB\ServiceB.csproj --launch-profile https
+
+scm-assignment
+scm-service-a
+Signing key is set,
+
+Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vLXVzZXIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVtby11c2VyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImp0aSI6IjFiZjgwMTk2LWViOGEtNGM1Yi1iODNkLTE2Y2Q2ZDI1NTNlMSIsIm5iZiI6MTc5Nzc5MTkzMCwiZXhwIjoxNzk3Nzk1NTMwLCJpc3MiOiJzY20tYXNzaWdubWVudCIsImF1ZCI6InNjbS1zZXJ2aWNlLWEifQ.H_3IWpXwfOoOaO2mE6T1Mn_QNbMhNDd440-Ws012CK8
+
+The security checks are now demonstrated:
+- Missing and invalid tokens: 401
+- Valid User token on PUT and DELETE: 403
+- Valid Administrator token: passed authorization and reached the booking lookup (404)
+- JWT settings are supplied through environment variables, outside the project files.

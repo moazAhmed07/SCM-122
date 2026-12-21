@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ServiceA</name>
+    </assembly>
+    <members>
+        <member name="M:ServiceA.Controllers.BookingsController.CreateBooking(ServiceA.Models.Booking)">
+            <summary>Creates a booking for 1 to 3 event seats.</summary>
+        </member>
+        <member name="M:ServiceA.Controllers.BookingsController.GetBooking(System.Guid)">
+            <summary>Gets a booking by its ID.</summary>
+        </member>
+        <member name="M:ServiceA.Controllers.BookingsController.UpdateBooking(System.Guid,ServiceA.Models.Booking)">
+            <summary>Updates a booking's resource ID and seat count.</summary>
+        </member>
+        <member name="M:ServiceA.Controllers.BookingsController.DeleteBooking(System.Guid)">
+            <summary>Deletes a booking and releases its seats.</summary>
+        </member>
+        <member name="T:ServiceA.Models.Booking">
+            <summary>Represents a booking for seats in an event resource.</summary>
+            <example>{"id":"00000000-0000-0000-0000-000000000001","resourceId":"4122-R1","seats":2,"status":"Active"}</example>
+        </member>
+        <member name="T:ServiceA.Models.CapacityEvent">
+            <summary>Describes a booking transaction that changed resource capacity.</summary>
+        </member>
+        <member name="P:ServiceA.Models.CapacityEvent.TransactionId">
+            <summary>Gets or sets the booking transaction ID.</summary>
+        </member>
+        <member name="P:ServiceA.Models.CapacityEvent.ResourceId">
+            <summary>Gets or sets the affected resource ID.</summary>
+        </member>
+        <member name="P:ServiceA.Models.CapacityEvent.EventType">
+            <summary>Gets or sets the transaction event type.</summary>
+        </member>
+        <member name="P:ServiceA.Models.CapacityEvent.RemainingCapacity">
+            <summary>Gets or sets the resource's remaining capacity after the transaction.</summary>
+        </member>
+        <member name="T:ServiceA.Models.WebSocketSubscribeRequest">
+            <summary>Represents a client's request to subscribe to a resource.</summary>
+        </member>
+        <member name="P:ServiceA.Models.WebSocketSubscribeRequest.Type">
+            <summary>Gets or sets the request type, such as "subscribe".</summary>
+        </member>
+        <member name="P:ServiceA.Models.WebSocketSubscribeRequest.ResourceId">
+            <summary>Gets or sets the ID of the resource to subscribe to.</summary>
+        </member>
+        <member name="T:ServiceA.Services.WebSocketSubscriptionManager">
+            <summary>Tracks WebSocket clients subscribed to each resource.</summary>
+        </member>
+        <member name="M:ServiceA.Services.WebSocketSubscriptionManager.Subscribe(System.String,System.Net.WebSockets.WebSocket)">
+            <summary>Adds a WebSocket client to a resource's subscribers.</summary>
+            <param name="resourceId">The ID of the resource to subscribe to.</param>
+            <param name="socket">The client's open WebSocket.</param>
+            <returns>The ID used to remove this subscription later.</returns>
+        </member>
+        <member name="M:ServiceA.Services.WebSocketSubscriptionManager.Unsubscribe(System.String,System.Guid)">
+            <summary>Removes a client from a resource's subscribers.</summary>
+            <param name="resourceId">The ID of the resource.</param>
+            <param name="subscriberId">The ID returned by <see cref="M:ServiceA.Services.WebSocketSubscriptionManager.Subscribe(System.String,System.Net.WebSockets.WebSocket)"/>.</param>
+        </member>
+        <member name="M:ServiceA.Services.WebSocketSubscriptionManager.BroadcastAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Sends a JSON message to open subscribers of a resource.</summary>
+            <param name="resourceId">The resource whose subscribers receive the message.</param>
+            <param name="json">The JSON message to send.</param>
+            <param name="cancellationToken">Token that can cancel the send operation.</param>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="T:Scm.Capacity.V1.CapacityReflection">
+            <summary>Holder for reflection information generated from capacity.proto</summary>
+        </member>
+        <member name="P:Scm.Capacity.V1.CapacityReflection.Descriptor">
+            <summary>File descriptor for capacity.proto</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AvailabilityRequest.ResourceIdFieldNumber">
+            <summary>Field number for the "resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AvailabilityReply.ResourceIdFieldNumber">
+            <summary>Field number for the "resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AvailabilityReply.InitialCapacityFieldNumber">
+            <summary>Field number for the "initial_capacity" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AvailabilityReply.RemainingCapacityFieldNumber">
+            <summary>Field number for the "remaining_capacity" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReservationRequest.TransactionIdFieldNumber">
+            <summary>Field number for the "transaction_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReservationRequest.ResourceIdFieldNumber">
+            <summary>Field number for the "resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReservationRequest.SeatsFieldNumber">
+            <summary>Field number for the "seats" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AdjustmentRequest.TransactionIdFieldNumber">
+            <summary>Field number for the "transaction_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AdjustmentRequest.OldResourceIdFieldNumber">
+            <summary>Field number for the "old_resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AdjustmentRequest.NewResourceIdFieldNumber">
+            <summary>Field number for the "new_resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AdjustmentRequest.OldSeatsFieldNumber">
+            <summary>Field number for the "old_seats" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.AdjustmentRequest.NewSeatsFieldNumber">
+            <summary>Field number for the "new_seats" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReleaseRequest.TransactionIdFieldNumber">
+            <summary>Field number for the "transaction_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReleaseRequest.ResourceIdFieldNumber">
+            <summary>Field number for the "resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.ReleaseRequest.SeatsFieldNumber">
+            <summary>Field number for the "seats" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.CapacityReply.ResourceIdFieldNumber">
+            <summary>Field number for the "resource_id" field.</summary>
+        </member>
+        <member name="F:Scm.Capacity.V1.CapacityReply.RemainingCapacityFieldNumber">
+            <summary>Field number for the "remaining_capacity" field.</summary>
+        </member>
+        <member name="P:Scm.Capacity.V1.CapacityService.Descriptor">
+            <summary>Service descriptor</summary>
+        </member>
+        <member name="T:Scm.Capacity.V1.CapacityService.CapacityServiceClient">
+            <summary>Client for CapacityService</summary>
+        </member>
+        <member name="M:Scm.Capacity.V1.CapacityService.CapacityServiceClient.#ctor(Grpc.Core.ChannelBase)">
+            <summary>Creates a new client for CapacityService</summary>
+            <param name="channel">The channel to use to make remote calls.</param>
+        </member>
+        <member name="M:Scm.Capacity.V1.CapacityService.CapacityServiceClient.#ctor(Grpc.Core.CallInvoker)">
+            <summary>Creates a new client for CapacityService that uses a custom <c>CallInvoker</c>.</summary>
+            <param name="callInvoker">The callInvoker to use to make remote calls.</param>
+        </member>
+        <member name="M:Scm.Capacity.V1.CapacityService.CapacityServiceClient.#ctor">
+            <summary>Protected parameterless constructor to allow creation of test doubles.</summary>
+        </member>
+        <member name="M:Scm.Capacity.V1.CapacityService.CapacityServiceClient.#ctor(Grpc.Core.ClientBase.ClientBaseConfiguration)">
+            <summary>Protected constructor to allow creation of configured clients.</summary>
+            <param name="configuration">The client configuration.</param>
+        </member>
+        <member name="M:Scm.Capacity.V1.CapacityService.CapacityServiceClient.NewInstance(Grpc.Core.ClientBase.ClientBaseConfiguration)">
+            <summary>Creates a new instance of client from given <c>ClientBaseConfiguration</c>.</summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,14 @@
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\bin\Debug\net10.0\WebSocketClient.exe
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\bin\Debug\net10.0\WebSocketClient.deps.json
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\bin\Debug\net10.0\WebSocketClient.runtimeconfig.json
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\bin\Debug\net10.0\WebSocketClient.dll
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\bin\Debug\net10.0\WebSocketClient.pdb
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.GeneratedMSBuildEditorConfig.editorconfig
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.AssemblyInfoInputs.cache
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.AssemblyInfo.cs
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.csproj.CoreCompileInputs.cache
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.dll
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\refint\WebSocketClient.dll
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.pdb
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\WebSocketClient.genruntimeconfig.cache
+E:\University\CS Third Year (Major)\Software Configuration Management\After Mid\Assignments\F Assignment\ASSIGNMENT\WebSocketClient\obj\Debug\net10.0\ref\WebSocketClient.dll

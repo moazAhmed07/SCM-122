@@ -1,0 +1,14 @@
+{
+  "assignmentNumber": 4122,
+  "project": "Events",
+  "services": {
+    "serviceA": "Booking",
+    "serviceB": "Ticket capacity"
+  },
+  "resources": [
+    { "id": "4122-R1", "capacity": 4142 },
+    { "id": "4122-R2", "capacity": 4147 },
+    { "id": "4122-R3", "capacity": 4152 }
+  ],
+  "businessRule": "No more than 3 seats per booking"
+}
